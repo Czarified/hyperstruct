@@ -275,11 +275,15 @@ def brake_weight(grwt_to: float, vl_to: float) -> float:
 
 
 def rotating_inertia(
-    od_m: float, od_n: float,
-    tt_m: float, tt_n: float,
-    w_m: float, w_n: float,
-    brakes: float, 
-    wheel_m: float, wheel_n: float, 
+    od_m: float,
+    od_n: float,
+    tt_m: float,
+    tt_n: float,
+    w_m: float,
+    w_n: float,
+    brakes: float,
+    wheel_m: float,
+    wheel_n: float,
     strut_m: float,
 ) -> Tuple[float, float]:
     """Polar mass moment of inertia for main gear.
@@ -453,6 +457,7 @@ def two_point_landing(
 
     return (takeoff, landing)
 
+
 def spinup(
     od_n: float,
     tt_n: float,
@@ -464,15 +469,15 @@ def spinup(
     cl_w: float,
     vl: float,
     tv: float,
-    vmx: float
+    vmx: float,
 ) -> GroundLoads:
     """Spinup Load Condition.
 
-    The spinup loads are determined for both the main and nose 
+    The spinup loads are determined for both the main and nose
     gears at both the takeoff and landing weights. First, the inertia
-    of the gear wheels/tires/tubes/brakes is determined. Then, the 
-    time to develop the spinup vertical reaction is computed. Next, 
-    the time for the wheel circumferential velocity to reach ground 
+    of the gear wheels/tires/tubes/brakes is determined. Then, the
+    time to develop the spinup vertical reaction is computed. Next,
+    the time for the wheel circumferential velocity to reach ground
     velocity is computed. Finally, vertical loads are determined,
     drag loads are set at 55% of vertical, and zero side load is assumed.
 

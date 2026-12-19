@@ -64,3 +64,4 @@ repos:
     rev: v2.6.0
     hooks:
       - id: prettier
+        language_version: 22.11.0
